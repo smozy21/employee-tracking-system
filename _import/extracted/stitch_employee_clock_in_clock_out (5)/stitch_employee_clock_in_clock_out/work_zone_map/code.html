@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Zone Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2a73ea",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111721",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-screen w-full flex-col group/design-root overflow-hidden">
+<div class="@container flex flex-col h-full flex-1">
+<div class="flex flex-1 flex-col">
+<div class="bg-cover bg-center flex min-h-[320px] flex-1 flex-col justify-between" data-alt="A minimalist map style showing a city layout with a blue circular geofence overlay. A branded pin marks the center, and a blue dot shows the user's current location within the circle." data-location="Downtown Construction Site" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRWlmPJ9PpWUiI4wnQK-oFlA_dOts1lqB_p2qjODZEGiC9ki6wUvfJ--0zvAH10K4jP7sns6qxZvIVMRzLEFCXL1ikSjDCLOiTrMVw2r_Y0yE5YYt0cIccvcwcRy0cKoOjptU2Ei9W7Mk3j38ZfSiqwKGFrfct9wcBnKHW3fcrdlp9mDXiAKeVj-r-kJiQ7FurznyGJhzo6zCKTsoTOyly7e9OKLiHB7Iw1M5dU10-TBHPSVA37qK53-QkIaTTs3uWLriCKm1KLzg");'>
+<!-- Toast Notification - Entered Zone -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 w-full max-w-sm px-4 z-20">
+<div class="flex items-center gap-3 rounded-lg bg-[#4CAF50] p-4 text-white shadow-lg">
+<span class="material-symbols-outlined">check_circle</span>
+<p class="text-sm font-medium">مرحباً، أنت داخل النطاق. يمكنك بدء الدوام.</p>
+</div>
+</div>
+<!-- Toast Notification - Exited Zone (hidden by default) -->
+<!-- 
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-full max-w-sm px-4 z-20">
+              <div class="flex items-center gap-3 rounded-lg bg-[#D32F2F] p-4 text-white shadow-lg">
+                <span class="material-symbols-outlined">error</span>
+                <p class="text-sm font-medium">غادرت النطاق — سيتم إنهاء الدوام تلقائياً إذا كان مفعلاً.</p>
+              </div>
+            </div>
+          -->
+<div class="flex flex-col items-end gap-3 p-4">
+<div class="flex flex-col gap-0.5">
+<button class="flex size-10 items-center justify-center rounded-t-lg bg-white dark:bg-background-dark shadow-md">
+<span class="material-symbols-outlined text-gray-800 dark:text-white">add</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-b-lg bg-white dark:bg-background-dark shadow-md">
+<span class="material-symbols-outlined text-gray-800 dark:text-white">remove</span>
+</button>
+</div>
+<button class="flex size-10 items-center justify-center rounded-lg bg-white dark:bg-background-dark shadow-md">
+<span class="material-symbols-outlined text-primary">near_me</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 w-full bg-background-light dark:bg-background-dark p-4 rounded-t-xl shadow-[0_-2px_10px_rgba(0,0,0,0.1)]">
+<div class="flex flex-col items-center gap-4">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 px-4">
+<p class="text-primary text-sm font-medium leading-normal">You are 25m from center</p>
+</div>
+<button class="flex w-full max-w-md cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] shadow-lg hover:bg-primary/90 transition-colors">
+<span class="truncate">بدء الدوام</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

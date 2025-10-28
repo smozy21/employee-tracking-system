@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Time Tracking App Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2a73ea",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111721",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .animate-spin-slow {
+        animation: spin 2s linear infinite;
+      }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark group/design-root overflow-hidden px-4 py-8">
+<div class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex flex-col items-center gap-4 text-center">
+<svg class="h-16 w-16 animate-spin text-primary" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<p class="text-lg font-medium text-gray-700 dark:text-gray-300 font-display">جاري التحميل...</p>
+</div>
+</div>
+<div class="flex w-full max-w-md flex-col items-center gap-8">
+<div class="flex flex-col items-center gap-4 text-center">
+<div class="flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined !text-6xl">
+            shield
+          </span>
+</div>
+<h1 class="text-3xl font-bold text-[#111418] dark:text-white font-display tracking-tight">مرحباً بك في تطبيقنا</h1>
+<p class="text-base text-gray-600 dark:text-gray-300 font-display">تتبع وقت عملك بسهولة وأمان</p>
+</div>
+<div class="w-full space-y-3">
+<div class="flex items-center gap-4 rounded-lg bg-white dark:bg-background-dark p-4 shadow-sm border border-gray-200 dark:border-gray-700">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">
+              login
+            </span>
+</div>
+<p class="flex-1 text-base font-medium text-[#111418] dark:text-white font-display">تسجيل سهل</p>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white dark:bg-background-dark p-4 shadow-sm border border-gray-200 dark:border-gray-700">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">
+              verified_user
+            </span>
+</div>
+<p class="flex-1 text-base font-medium text-[#111418] dark:text-white font-display">أمان وخصوصية</p>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white dark:bg-background-dark p-4 shadow-sm border border-gray-200 dark:border-gray-700">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">
+              ads_click
+            </span>
+</div>
+<p class="flex-1 text-base font-medium text-[#111418] dark:text-white font-display">أقل نقرات</p>
+</div>
+</div>
+<button class="w-full rounded-xl bg-primary px-6 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-100 font-display">
+        ابدأ
+      </button>
+<div class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-6 text-center shadow-lg">
+<div class="flex flex-col items-center gap-4">
+<h2 class="text-lg font-bold text-[#111418] dark:text-white font-display">السماح بالوصول إلى الموقع أثناء العمل</h2>
+<p class="text-sm text-gray-600 dark:text-gray-300 font-display">نحتاج موقعك لتأكيد وجودك داخل نطاق العمل فقط وقت الشِفت.</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 font-display ltr">We use your location to verify you’re inside the work zone during shifts only.</p>
+<div class="mt-4 flex w-full gap-4">
+<button class="flex-1 rounded-lg bg-primary/10 px-4 py-2.5 font-semibold text-primary transition-colors hover:bg-primary/20 font-display">لاحقاً</button>
+<button class="flex-1 rounded-lg bg-primary px-4 py-2.5 font-semibold text-white transition-transform hover:scale-105 active:scale-100 font-display">سماح الآن</button>
+</div>
+</div>
+</div>
+<div class="hidden w-full rounded-xl border border-red-500/50 bg-red-500/10 p-6 text-center shadow-lg">
+<div class="flex flex-col items-center gap-4">
+<span class="material-symbols-outlined !text-4xl text-red-500">
+            location_off
+          </span>
+<h2 class="text-lg font-bold text-red-700 dark:text-red-400 font-display">تم رفض الوصول للموقع</h2>
+<p class="text-sm text-red-600 dark:text-red-300 font-display">لضمان دقة الحضور، يرجى تمكين الوصول إلى الموقع من إعدادات جهازك.</p>
+<button class="mt-4 w-full rounded-lg bg-primary px-4 py-2.5 font-semibold text-white transition-transform hover:scale-105 active:scale-100 font-display">إعادة المحاولة</button>
+</div>
+</div>
+<div class="flex justify-center gap-2 pt-4">
+<div class="h-2 w-5 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+<div class="h-2 w-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+</div>
+</div>
+</body></html>

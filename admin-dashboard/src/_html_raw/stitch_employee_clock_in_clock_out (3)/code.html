@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Time Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Noto+Sans+Arabic:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2a73ea",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111721",
+          },
+          fontFamily: {
+            "display": ["Inter", "Noto Sans Arabic", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between">
+<div class="text-[#111418] dark:text-white flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">سجلات الدوام</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-[#111418] dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">calendar_today</span>
+</button>
+</div>
+</div>
+<div class="flex-grow px-4 py-3 space-y-4">
+<div class="bg-white dark:bg-zinc-800 rounded-lg shadow-sm">
+<div class="flex gap-4 p-4 justify-between items-start">
+<div class="flex items-start gap-4 flex-grow">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">16 مايو 2024</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-gray-500 dark:text-gray-400">login</span>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Clock-in: 09:00 AM at Office</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-gray-500 dark:text-gray-400">logout</span>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Clock-out: 05:00 PM at Office</p>
+</div>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 text-[#111418] dark:text-white">
+<span class="material-symbols-outlined text-base">hourglass_empty</span>
+<p class="text-base font-normal leading-normal">08:00</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-zinc-800 rounded-lg shadow-sm">
+<div class="flex gap-4 p-4 justify-between items-start">
+<div class="flex items-start gap-4 flex-grow">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">15 مايو 2024</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-gray-500 dark:text-gray-400">login</span>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Clock-in: 09:05 AM at Client Site A</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-gray-500 dark:text-gray-400">logout</span>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Clock-out: 05:15 PM at Client Site A</p>
+</div>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 text-[#111418] dark:text-white">
+<span class="material-symbols-outlined text-base">hourglass_empty</span>
+<p class="text-base font-normal leading-normal">08:10</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-zinc-800 rounded-lg shadow-sm">
+<div class="flex gap-4 p-4 justify-between items-start">
+<div class="flex items-start gap-4 flex-grow">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal">14 مايو 2024</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-sm text-gray-500 dark:text-gray-400">login</span>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Clock-in: 08:55 AM at Office</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-gray-500 dark:text-gray-400">logout</span>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Clock-out: 04:50 PM at Office</p>
+</div>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 text-[#111418] dark:text-white">
+<span class="material-symbols-outlined text-base">hourglass_empty</span>
+<p class="text-base font-normal leading-normal">07:55</p>
+</div>
+</div>
+</div>
+<!-- Empty State Example (commented out) -->
+<!--
+      <div class="flex flex-col items-center justify-center text-center h-96">
+        <span class="material-symbols-outlined text-6xl text-gray-400 dark:text-gray-500">folder_off</span>
+        <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">لا توجد سجلات بعد.</p>
+      </div>
+      -->
+</div>
+<div class="fixed bottom-0 right-0 p-5">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] min-w-0 gap-4 pl-4 pr-6 shadow-lg">
+<span class="material-symbols-outlined text-2xl">download</span>
+<span class="truncate">Export</span>
+</button>
+</div>
+</div>
+</body></html>

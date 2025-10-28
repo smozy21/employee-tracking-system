@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2a73ea",
+            "background-light": "#f6f7f8",
+            "background-dark": "#111721",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<h1 class="text-[#111418] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em] flex-1">Settings</h1>
+</div>
+<div class="flex flex-col gap-y-6 p-4">
+<section>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">Appearance</h2>
+<div class="flex flex-col bg-white dark:bg-background-dark/50 rounded-lg">
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<p class="text-[#111418] dark:text-white text-base font-normal leading-normal flex-1 truncate">Language</p>
+<div class="shrink-0">
+<div class="flex items-center bg-primary/20 rounded-full p-1">
+<button class="px-4 py-1 text-sm font-medium text-white bg-primary rounded-full">English</button>
+<button class="px-4 py-1 text-sm font-medium text-primary">العربية</button>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700"></div>
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-2">
+<div class="flex-1 flex flex-col justify-center">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal line-clamp-1">Theme</p>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">System</p>
+</div>
+<span class="material-symbols-outlined text-[#637188] dark:text-gray-400">chevron_right</span>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-3 pt-2">Privacy</h2>
+<div class="flex flex-col bg-white dark:bg-background-dark/50 rounded-lg">
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-3">
+<div class="flex-1 flex flex-col justify-center">
+<p class="text-[#111418] dark:text-white text-base font-medium leading-normal line-clamp-1">Location Usage</p>
+<p class="text-[#637188] dark:text-gray-400 text-sm font-normal leading-normal">Used for geofencing and accurate time tracking.</p>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700"></div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<p class="text-primary text-base font-medium leading-normal flex-1 truncate">Privacy Policy</p>
+<span class="material-symbols-outlined text-[#637188] dark:text-gray-400">open_in_new</span>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-3 pt-2">Account</h2>
+<div class="flex flex-col bg-white dark:bg-background-dark/50 rounded-lg">
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<p class="text-red-500 text-base font-medium leading-normal flex-1 truncate">Sign Out</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</body></html>

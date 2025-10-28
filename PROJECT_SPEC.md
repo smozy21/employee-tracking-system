@@ -1,0 +1,11 @@
+﻿# PROJECT_SPEC (وصف سريع)
+- المنتج: نظام تتبّع موظفين بخصائص: Geofencing، Clock in/out تلقائي، إشعارات، لوحة إدارة، تقارير.
+- التقنية:
+  - Backend: NestJS + PostgreSQL + PostGIS + Swagger
+  - Web Admin: React + Vite + Tailwind + React Router
+  - Mobile: Expo React Native (يمكن تأجيل Flutter)
+- الدليل:
+  - backend/
+  - admin-dashboard/
+  - mobile/
+  - _import/ + admin-dashboard/src/_html_raw/ (مصادر HTML للتحويل)

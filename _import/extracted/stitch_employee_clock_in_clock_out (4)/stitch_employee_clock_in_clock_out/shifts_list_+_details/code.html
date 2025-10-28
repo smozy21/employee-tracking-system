@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shifts List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A90E2",
+              "background-light": "#F5F7FA",
+              "background-dark": "#111721",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display" dir="rtl">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 bg-background-light dark:bg-background-dark pb-2">
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center"></div>
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">الورديات</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-slate-900 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">refresh</span>
+</button>
+</div>
+</div>
+<div class="flex gap-3 p-3 flex-wrap pr-4">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">أسبوع حالي</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-slate-700 pl-4 pr-4">
+<p class="text-slate-900 dark:text-white text-sm font-medium leading-normal">أسبوع قادم</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-4">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-1 pt-3">اليوم, 26 أكتوبر</h2>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex items-center gap-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal">09:00 ص - 05:00 م</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-sm">location_on</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">موقع العميل أ - وسط المدينة</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center justify-center rounded-full bg-primary/20 dark:bg-primary/30 px-3 py-1">
+<p class="text-primary text-xs font-medium">مجدولة</p>
+</div>
+</div>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-1 pt-3">غداً, 27 أكتوبر</h2>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex items-center gap-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal">09:00 ص - 05:00 م</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-sm">location_on</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">موقع العميل ب - شمال المدينة</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center justify-center rounded-full bg-primary/20 dark:bg-primary/30 px-3 py-1">
+<p class="text-primary text-xs font-medium">مجدولة</p>
+</div>
+</div>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-1 pt-3">25 أكتوبر</h2>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex items-center gap-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal">10:00 ص - 06:00 م</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-sm">location_on</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">موقع العميل ج - المنطقة الصناعية</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center justify-center rounded-full bg-green-500/20 dark:bg-green-500/30 px-3 py-1">
+<p class="text-green-600 dark:text-green-400 text-xs font-medium">مكتملة</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+<div class="flex items-center gap-4 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal">01:00 م - 04:00 م</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 text-sm">location_on</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">موقع العميل د - الضواحي</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center justify-center rounded-full bg-red-500/20 dark:bg-red-500/30 px-3 py-1">
+<p class="text-red-600 dark:text-red-400 text-xs font-medium">مفقودة</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-end" id="modal-overlay">
+<!-- Modal Bottom Sheet -->
+<div class="bg-background-light dark:bg-background-dark w-full rounded-t-xl p-4 flex flex-col gap-4 transition-transform duration-300 ease-in-out transform translate-y-full" id="modal">
+<div class="flex justify-center">
+<div class="w-10 h-1 bg-slate-300 dark:bg-slate-600 rounded-full"></div>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white text-center">تفاصيل الوردية</h3>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<p class="text-slate-900 dark:text-white font-medium">09:00 ص - 05:00 م</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<p class="text-slate-900 dark:text-white font-medium">موقع العميل أ - وسط المدينة</p>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-700 my-2"></div>
+<div>
+<h4 class="font-semibold text-slate-900 dark:text-white mb-2">ملاحظات الوردية</h4>
+<p class="text-slate-600 dark:text-slate-300 text-sm">يرجى تسجيل الدخول مع مدير الموقع، جون دو، عند الوصول. تذكر إحضار معدات السلامة.</p>
+</div>
+<div>
+<h4 class="font-semibold text-slate-900 dark:text-white mb-2">موقع العمل</h4>
+<div class="rounded-lg overflow-hidden h-40">
+<img alt="Map preview of the job location showing streets and a pinned location." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXdIEHt4J_QR-zaDg6BQHQQJGRvh4uS_cNdG-Hh1ee4w-2g6EfaLzqjq2gmjJTqWh9tMPN7jJO_DCMd2-PGuhtDpVT4rrSbJfRNO3ksUWUt15vNc-FDXbHFdyFFr0M90sC0g_dZeRJUHOfSH5Ix9Zuk2MM8O2HXL7HDrv0LIzZ5XdecryJd0WTLSaOM9DXNc_c0kZpqQGoy5lfdLKVRxvrxx0kbush-u94wFbqE7EZ7r-h9Rh5hX-n94MTh9daf3UkC1I3q6sjljM"/>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-2">نطاق السياج الجغرافي المطلوب: 200 متر</p>
+</div>
+<div class="flex flex-col gap-2 pt-4">
+<button class="w-full h-12 bg-primary text-white rounded-lg font-semibold">الذهاب إلى الخريطة</button>
+<button class="w-full h-12 bg-transparent text-primary rounded-lg font-semibold" id="close-modal">إغلاق</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+      // Simple script to toggle the modal for demonstration
+      document.addEventListener('DOMContentLoaded', () => {
+          const modal = document.getElementById('modal');
+          const modalOverlay = document.getElementById('modal-overlay');
+          const closeModalBtn = document.getElementById('close-modal');
+          
+          // Function to open the modal
+          function openModal() {
+              modalOverlay.classList.remove('hidden');
+              modalOverlay.classList.add('flex');
+              setTimeout(() => {
+                  modal.classList.remove('translate-y-full');
+              }, 10);
+          }
+
+          // Function to close the modal
+          function closeModal() {
+              modal.classList.add('translate-y-full');
+              setTimeout(() => {
+                  modalOverlay.classList.remove('flex');
+                  modalOverlay.classList.add('hidden');
+              }, 300);
+          }
+
+          // Trigger modal open on card click (example with the first card)
+          const firstCard = document.querySelector('.flex.flex-col.gap-4.rounded-xl');
+          if (firstCard) {
+            firstCard.addEventListener('click', openModal);
+          }
+          
+          // Close modal events
+          closeModalBtn.addEventListener('click', closeModal);
+          modalOverlay.addEventListener('click', (event) => {
+              if (event.target === modalOverlay) {
+                  closeModal();
+              }
+          });
+          
+          // Initially start with the modal open for the demo
+          openModal();
+      });
+    </script>
+</body></html>

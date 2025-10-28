@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Time Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                        "success": "#7ED321",
+                        "danger": "#D0021B",
+                        "text-light": "#4A4A4A",
+                        "text-dark": "#F0F0F0"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between">
+<button class="flex items-center justify-center h-12 w-12 shrink-0">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">language</span>
+</button>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Company Name</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-text-light dark:text-text-dark gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</div>
+</div>
+<div class="flex justify-center p-3 pr-4">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-gray-200 dark:bg-gray-700 px-4">
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Inside Geofence</p>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center flex-grow py-8">
+<!-- State B: Inside, not clocked -->
+<div class="flex flex-col items-center">
+<button class="w-64 h-64 rounded-full bg-primary flex flex-col items-center justify-center text-white shadow-lg transition-transform duration-300 hover:scale-105">
+<span class="text-2xl font-bold">بدء الدوام</span>
+</button>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal mt-4 text-center">داخل النطاق</p>
+</div>
+<!-- State C: Running, Clocked in -->
+<!-- <div class="flex flex-col items-center">
+                <button class="w-64 h-64 rounded-full bg-danger flex flex-col items-center justify-center text-white shadow-lg">
+                    <span class="text-2xl font-bold">إنهاء الدوام</span>
+                    <span class="text-4xl font-mono font-bold mt-2">02:35:10</span>
+                </button>
+            </div> -->
+<!-- State A: Outside zone, disabled -->
+<!-- <div class="flex flex-col items-center">
+                <button class="w-64 h-64 rounded-full bg-gray-300 dark:bg-gray-600 flex flex-col items-center justify-center text-text-light dark:text-text-dark shadow-lg cursor-not-allowed" disabled>
+                    <span class="text-2xl font-bold text-center px-4">أنت خارج النطاق</span>
+                </button>
+            </div> -->
+</div>
+<div class="px-4 pb-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-gray-800 shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 p-4">
+<div class="flex justify-between items-center">
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em]">شفتك اليوم</p>
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-2 rounded-md bg-success/20 dark:bg-success/30 px-3">
+<p class="text-success text-sm font-medium">في الوقت</p>
+</div>
+<!-- <div class="flex h-7 shrink-0 items-center justify-center gap-x-2 rounded-md bg-danger/20 dark:bg-danger/30 px-3">
+                            <p class="text-danger text-sm font-medium">متأخر</p>
+                        </div> -->
+</div>
+<div class="flex items-end gap-3 justify-between mt-2">
+<div class="flex flex-col gap-1">
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">09:00 - 17:00</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">متبقّي: 08:00:00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- No Shift State -->
+<!-- <div class="flex flex-col items-center justify-center flex-grow text-center px-4">
+            <span class="material-symbols-outlined text-6xl text-gray-400 dark:text-gray-500">calendar_month</span>
+            <p class="text-text-light dark:text-text-dark text-lg font-medium mt-4">لا توجد وردية اليوم</p>
+            <p class="text-gray-500 dark:text-gray-400 text-base mt-1">No shift today</p>
+        </div> -->
+<!-- GPS Off State -->
+<!-- <div class="flex flex-col items-center justify-center flex-grow text-center px-4">
+            <span class="material-symbols-outlined text-6xl text-danger">gps_off</span>
+            <p class="text-text-light dark:text-text-dark text-lg font-medium mt-4">فعّل GPS للاستمرار</p>
+             <p class="text-gray-500 dark:text-gray-400 text-base mt-1">Enable GPS to continue</p>
+            <div class="flex px-4 py-3 justify-center mt-4">
+                <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+                    <span class="truncate">Enable GPS</span>
+                </button>
+            </div>
+        </div> -->
+<div class="sticky bottom-0 bg-white dark:bg-gray-800 p-3 shadow-t-[0_-4px_8px_rgba(0,0,0,0.05)] border-t border-gray-200 dark:border-gray-700">
+<div class="flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary">signal_cellular_alt</span>
+<p class="text-sm font-medium text-text-light dark:text-text-dark">Accuracy: 5 meters</p>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3B82F6",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F3F4F6",
+                        "text-secondary-light": "#6B7280",
+                        "text-secondary-dark": "#9CA3AF",
+                        "success": "#10B981",
+                        "warning": "#F59E0B",
+                        "error": "#EF4444"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-10 py-3 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined text-primary text-2xl">
+                            corporate_fare
+                        </span>
+<h2 class="text-lg font-bold">Company</h2>
+</div>
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary" href="#">Employees</a>
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary-light dark:text-text-secondary-dark">
+                            search
+                        </span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:outline-0 focus:ring-2 focus:ring-primary/50 h-10 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 pl-10 text-sm" placeholder="Search employee..." value=""/>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">Add Employee</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC6uy0XigFW9nHYc5ERtLvM2M_-QeV-bTmWwYaeRBwbumxaR8No1EJyL-RjfJQrAWg5TGDhJb2lAmzncPRZtSlSTHpj21XoWmNFoxaa8lIRKyvJZFipq9ZMPyTX7fKikQFlF_pzbMEb-De-tT0NdeC_A4T8knRzuH_-ZOAV_5wo2BOuAiSJlpnMy6JIJ3Xw9mLN_v2B4EyKnELttC30KSWgX3LR1oKpA_6vRkh67tOcZpMoKbJQU-0Y1fL0P0iuWlD0U35xNof-u7g-");'></div>
+</div>
+</header>
+<main class="px-10 py-8 flex-1">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<h1 class="text-3xl font-black tracking-tight text-text-light dark:text-text-dark">Manage Employees</h1>
+</div>
+<div class="flex items-center gap-3 mb-6">
+<div class="relative">
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 pl-4 pr-3 text-sm font-medium text-text-light dark:text-text-dark">
+<span>Branch: All</span>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-xl">expand_more</span>
+</button>
+</div>
+<div class="relative">
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 pl-4 pr-3 text-sm font-medium text-text-light dark:text-text-dark">
+<span>Status: All</span>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-xl">expand_more</span>
+</button>
+</div>
+<div class="relative">
+<button class="flex h-9 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 pl-4 pr-3 text-sm font-medium text-text-light dark:text-text-dark">
+<span>Role: All</span>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-xl">expand_more</span>
+</button>
+</div>
+</div>
+<div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-gray-50 dark:bg-gray-900/50">
+<tr>
+<th class="px-6 py-4 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Name</th>
+<th class="px-6 py-4 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Email/Phone</th>
+<th class="px-6 py-4 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Manager</th>
+<th class="px-6 py-4 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Last Activity</th>
+<th class="px-6 py-4 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">John Doe</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">john.doe@example.com</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">Active</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">Jane Smith</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">2023-10-27</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary p-1 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">Alice Johnson</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">alice.j@example.com</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-warning">Inactive</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">Jane Smith</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">2023-10-25</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary p-1 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">Bob Williams</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">bob.w@example.com</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">Active</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">David Brown</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">2023-10-26</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary p-1 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">Charlie Davis</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">charlie.d@example.com</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">Active</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">David Brown</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">2023-10-27</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary p-1 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">Diana Miller</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">diana.m@example.com</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-400/20 text-gray-600 dark:text-gray-400">Disabled</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">Jane Smith</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-text-secondary-light dark:text-text-secondary-dark">2023-10-20</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary p-1 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-center p-4 border-t border-gray-200 dark:border-gray-700">
+<nav class="flex items-center gap-1">
+<a class="flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</a>
+<a class="text-sm font-bold flex size-9 items-center justify-center rounded-lg text-white bg-primary" href="#">1</a>
+<a class="text-sm font-medium flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">2</a>
+<a class="text-sm font-medium flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">3</a>
+<span class="text-sm font-medium flex size-9 items-center justify-center">...</span>
+<a class="text-sm font-medium flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">10</a>
+<a class="flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Drawer Form -->
+<div class="fixed inset-y-0 right-0 w-full max-w-lg bg-white dark:bg-gray-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col" id="drawer-form">
+<div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark">Add New Employee</h2>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="first-name">First Name</label>
+<input class="form-input w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="first-name" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="last-name">Last Name</label>
+<input class="form-input w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="last-name" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="email">Email</label>
+<input class="form-input w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="email" type="email"/>
+<p class="text-xs text-error mt-1 hidden">Please enter a valid email address.</p>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="phone">Phone</label>
+<input class="form-input w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="phone" type="tel"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="role">Role</label>
+<select class="form-select w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="role">
+<option>Developer</option>
+<option>Designer</option>
+<option>Manager</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="branch">Branch</label>
+<select class="form-select w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="branch">
+<option>New York</option>
+<option>London</option>
+<option>Tokyo</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="manager">Manager</label>
+<select class="form-select w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="manager">
+<option>Jane Smith</option>
+<option>David Brown</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1" for="status">Status</label>
+<select class="form-select w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-primary focus:border-primary" id="status">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+<option value="disabled">Disabled</option>
+</select>
+</div>
+</form>
+<div class="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+<div class="flex justify-end gap-4">
+<button class="h-10 px-4 rounded-lg bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-sm font-bold text-text-light dark:text-text-dark">Cancel</button>
+<button class="h-10 px-6 rounded-lg bg-primary text-white text-sm font-bold">Save</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Dummy script to toggle drawer for demo purposes
+        const addEmployeeBtn = document.querySelector('button.bg-primary');
+        const drawer = document.getElementById('drawer-form');
+        const closeBtn = drawer.querySelector('button');
+
+        addEmployeeBtn.addEventListener('click', () => {
+            drawer.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            drawer.classList.add('translate-x-full');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#4A90E2",
+            "background-light": "#F5F5F5",
+            "background-dark": "#111721",
+            "on-surface": "#333333",
+            "surface": "#FFFFFF",
+            "unread-indicator": "#F5A623"
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-surface dark:bg-background-dark p-4 pb-3 justify-between sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800">
+<div class="flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-on-surface dark:text-white"></span>
+</div>
+<h2 class="text-on-surface dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Notifications</h2>
+<div class="flex w-fit items-center justify-end">
+<button class="text-primary text-sm font-bold leading-normal tracking-[0.015em] shrink-0">Mark all as read</button>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-4 bg-surface dark:bg-zinc-800 px-4 min-h-[72px] py-3 my-1 relative overflow-hidden group">
+<div class="flex items-center gap-4 flex-1">
+<div class="absolute left-0 top-0 h-full w-1.5 bg-primary"></div>
+<div class="text-on-surface dark:text-white flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-on-surface dark:text-white text-base font-medium leading-normal line-clamp-1">Shift Starting Soon</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Your shift at 'Client Site A' starts in 15 minutes.</p>
+</div>
+</div>
+<div class="shrink-0">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">5m ago</p>
+</div>
+<div class="absolute inset-y-0 right-0 w-24 bg-red-500 flex items-center justify-center text-white font-bold transform translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out cursor-pointer">
+          Archive
+        </div>
+</div>
+<div class="flex items-center gap-4 bg-surface dark:bg-zinc-800 px-4 min-h-[72px] py-3 my-1 relative overflow-hidden group">
+<div class="flex items-center gap-4 flex-1">
+<div class="absolute left-0 top-0 h-full w-1.5 bg-primary"></div>
+<div class="text-on-surface dark:text-white flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">location_off</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-on-surface dark:text-white text-base font-medium leading-normal line-clamp-1">Auto-Clock-Out Warning</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">You have left the designated work zone.</p>
+</div>
+</div>
+<div class="shrink-0">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">1h ago</p>
+</div>
+<div class="absolute inset-y-0 right-0 w-24 bg-red-500 flex items-center justify-center text-white font-bold transform translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out cursor-pointer">
+          Archive
+        </div>
+</div>
+<div class="flex items-center gap-4 bg-surface/70 dark:bg-zinc-900 px-4 min-h-[72px] py-3 my-1 relative overflow-hidden group">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-on-surface/70 dark:text-white/70 flex items-center justify-center rounded-lg bg-gray-200 dark:bg-zinc-700 shrink-0 size-12">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-on-surface/70 dark:text-white/70 text-base font-medium leading-normal line-clamp-1">Policy Reminder</p>
+<p class="text-gray-400 dark:text-gray-500 text-sm font-normal leading-normal line-clamp-2">Please review the updated break policy.</p>
+</div>
+</div>
+<div class="shrink-0">
+<p class="text-gray-400 dark:text-gray-500 text-sm font-normal leading-normal">Yesterday</p>
+</div>
+<div class="absolute inset-y-0 right-0 w-24 bg-red-500 flex items-center justify-center text-white font-bold transform translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out cursor-pointer">
+          Archive
+        </div>
+</div>
+<div class="flex flex-col px-4 py-20 items-center justify-center text-center">
+<div class="flex flex-col items-center gap-6">
+<img class="w-full max-w-[240px] h-auto rounded-xl" data-alt="Illustration of a person relaxing in a chair with a checkmark above their head, symbolizing that all tasks are complete." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPshRt3ikaWNS4UweoPHWWHLMZvB0Kp7tUt4uAKAEHevjHb8d7V-w9YjAReiR8i8ZFumBsMsGMWHZhvmb3mwbyvgUKaN3G0Nn6W7V5f3FsFg0rd603Jh2td_t8yQUhTpD3A78AMZLTC4G7z3Jy0Xf9JH7jMfSrm_BnSD47JPCeyrWnzirYUu9S_EfZenfQZd2NLr9Q4ZbRwGh12BpvwXwa_IRj9PRGQsYvZEiH5uSLkIEEQQ1ACOT7LYeiEhiV15EmJTB6ZW151E0"/>
+<div class="flex max-w-[480px] flex-col items-center gap-2">
+<p class="text-on-surface dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">You're all caught up!</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">You have no new notifications.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Refresh</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

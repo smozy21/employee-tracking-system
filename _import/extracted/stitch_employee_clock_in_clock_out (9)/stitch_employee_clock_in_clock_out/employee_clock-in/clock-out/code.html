@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Time Tracking App</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2",
+                        "secondary": "#50E3C2",
+                        "success": "#7ED321",
+                        "warning": "#F5A623",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111721",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1C2431",
+                        "on-surface-light": "#111418",
+                        "on-surface-dark": "#E2E8F0"
+                    },
+                    fontFamily: {
+                        "display": ["Roboto", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-on-surface-light dark:text-on-surface-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-surface-light dark:bg-surface-dark p-4 justify-between">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Company Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4qz03gO75DbOkUq8xKW0sMqpd9BF93h30j0npXmIChteo2UrkyscrUVvTTTFIyWVuXIpLOgY7yD71PmewNR_mqS5tx9dqbqXcurYLCoLvIoyKDk0gTeHeTFUTBExjJzn9scSsExIqMWK5CUH-0hYodjRdRHwRDj9nsZASjbIZoQU2KEi6lNHQHOnnR0IxsKJ3fah5-qGcLv4kg1RCivkUIlE4MMH1cRpNVeZ6mBblkkSrXA9uVqQAsao1yQNvfs1G75akRSRKI4M");'></div>
+</div>
+<h2 class="text-on-surface-light dark:text-on-surface-dark text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">TimeTrack</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-on-surface-light dark:text-on-surface-dark gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-on-surface-light dark:text-on-surface-dark">language</span>
+</button>
+</div>
+</div>
+<div class="flex-grow flex flex-col items-center justify-center p-4 text-center">
+<div class="flex gap-3 p-3 flex-wrap pr-4 justify-center">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-success/20 dark:bg-success/30 px-4">
+<p class="text-success text-sm font-medium leading-normal">Inside Geofence</p>
+</div>
+</div>
+<h1 class="text-on-surface-light dark:text-on-surface-dark tracking-tight text-[64px] font-bold leading-tight pt-6">10:45 AM</h1>
+<p class="text-on-surface-light/70 dark:text-on-surface-dark/70 text-xl font-normal leading-normal pb-8 pt-1">Clocked Out</p>
+<div class="p-4 w-full max-w-sm">
+<div class="flex items-center gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm dark:shadow-none">
+<div class="w-12 h-12 bg-center bg-no-repeat aspect-square bg-cover rounded-full" data-alt="John Doe's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBER-fa1FVbdzbL-BK6it3AxwR93c4-ehNC1g20Enm8kMwrkOlIQWh9NurBtF_H22nZ-IDSo1DnBYI7DYUy-ICQB4xzxgS1I7FL19CN7EuATGqogdVhkq47pKKYNY78xJ1vxnq6u9JFDC44RkkMXTZ6oRQ7RpI-4BD0JVofkeCyiOBoHcfkHoU2Sv6zowg92nkLea2E4woJZtrm8rkJYsZXLZOvU3Mp6rQ4NRl43Tk7SaKmOl0EW8CiwT-o7Oo8QUWJCjV34e09NPM");'></div>
+<div class="flex flex-col gap-1 flex-1 text-left">
+<p class="text-on-surface-light dark:text-on-surface-dark text-base font-bold leading-tight">John Doe</p>
+<p class="text-on-surface-light/70 dark:text-on-surface-dark/70 text-sm font-normal leading-normal">Shift: 9:00 AM - 5:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 mt-auto flex justify-center">
+<button class="flex items-center justify-center w-48 h-48 rounded-full bg-primary shadow-lg text-white gap-2 transition-transform duration-200 active:scale-95">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl">play_arrow</span>
+<span class="text-2xl font-medium">Clock In</span>
+</div>
+</button>
+</div>
+</div>
+</body></html>

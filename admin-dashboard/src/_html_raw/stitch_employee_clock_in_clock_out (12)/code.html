@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2a73ea",
+              "background-light": "#f6f7f8",
+              "background-dark": "#111721",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+      html[dir="rtl"] .group\/rtl-flip .material-symbols-outlined {
+        transform: scaleX(-1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display" dir="ltr">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 justify-between border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center gap-2">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 group/rtl-flip">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-gray-900 dark:text-white">Notifications</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary font-bold text-sm">Clear All</button>
+<button class="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 px-2 py-1 rounded-md" id="language-toggle">
+<span>EN</span>
+<span class="material-symbols-outlined text-base">language</span>
+</button>
+</div>
+</header>
+<main class="flex-1 p-4 space-y-4">
+<div class="flex items-center gap-4 bg-white dark:bg-gray-800/50 p-4 rounded-lg shadow-sm">
+<div class="relative">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">map</span>
+</div>
+<span class="absolute top-0 right-0 block h-3 w-3 rounded-full bg-primary ring-2 ring-white dark:ring-gray-800/50"></span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Geofence Entry</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">You have entered the 'Main Office' geofence.</p>
+</div>
+<div class="shrink-0"><p class="text-gray-500 dark:text-gray-500 text-sm font-normal leading-normal">5m ago</p></div>
+</div>
+<div class="flex items-start gap-4 bg-white dark:bg-gray-800/50 p-4 rounded-lg shadow-sm">
+<div class="relative">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<span class="absolute top-0 right-0 block h-3 w-3 rounded-full bg-primary ring-2 ring-white dark:ring-gray-800/50"></span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">GPS Permission Request</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal mt-1">This app requires access to your location to track time accurately. Please grant permission.</p>
+<div class="mt-3 flex gap-2">
+<button class="px-4 py-2 text-sm font-bold text-primary bg-primary/20 rounded-full hover:bg-primary/30">Allow</button>
+<button class="px-4 py-2 text-sm font-bold text-gray-600 dark:text-gray-400 bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600">Deny</button>
+</div>
+</div>
+<div class="shrink-0"><p class="text-gray-500 dark:text-gray-500 text-sm font-normal leading-normal">1h ago</p></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-gray-800/50 p-4 rounded-lg shadow-sm">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Shift Start Reminder</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">Your shift is scheduled to start in 15 minutes.</p>
+</div>
+<div class="shrink-0"><p class="text-gray-500 dark:text-gray-500 text-sm font-normal leading-normal">Yesterday</p></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-gray-800/50 p-4 rounded-lg shadow-sm">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Overtime Alert</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">You have reached your scheduled hours for today.</p>
+</div>
+<div class="shrink-0"><p class="text-gray-500 dark:text-gray-500 text-sm font-normal leading-normal">2 days ago</p></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-gray-800/50 p-4 rounded-lg shadow-sm">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">system_update</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">System Update</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">A new app update is available. Update now for the latest features and bug fixes.</p>
+<div class="mt-3 flex gap-2">
+<button class="px-4 py-2 text-sm font-bold text-primary bg-primary/20 rounded-full hover:bg-primary/30">View Details</button>
+</div>
+</div>
+<div class="shrink-0"><p class="text-gray-500 dark:text-gray-500 text-sm font-normal leading-normal">3 days ago</p></div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-gray-800/50 p-4 rounded-lg shadow-sm">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal">Timesheet Approved</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">Your timesheet for last week has been approved.</p>
+</div>
+<div class="shrink-0"><p class="text-gray-500 dark:text-gray-500 text-sm font-normal leading-normal">4 days ago</p></div>
+</div>
+<!-- Empty State -->
+<!-- <div class="flex flex-col items-center justify-center text-center py-16">
+                <span class="material-symbols-outlined text-6xl text-gray-400 dark:text-gray-600">notifications_off</span>
+                <h2 class="mt-4 text-xl font-bold text-gray-900 dark:text-white">No New Notifications</h2>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">You're all caught up! Check back later for new updates.</p>
+            </div> -->
+</main>
+<div class="fixed bottom-6 right-6 group/rtl-flip">
+<button class="bg-primary text-white rounded-xl shadow-lg flex items-center justify-center size-14">
+<span class="material-symbols-outlined">done_all</span>
+</button>
+</div>
+</div>
+<script>
+        const languageToggle = document.getElementById('language-toggle');
+        const html = document.documentElement;
+        let isRTL = false;
+
+        languageToggle.addEventListener('click', () => {
+            isRTL = !isRTL;
+            if (isRTL) {
+                html.setAttribute('dir', 'rtl');
+                languageToggle.querySelector('span:first-child').textContent = 'AR';
+            } else {
+                html.setAttribute('dir', 'ltr');
+                languageToggle.querySelector('span:first-child').textContent = 'EN';
+            }
+        });
+
+        // Example: Toggle dark mode (can be connected to a system preference or a button)
+        // document.documentElement.classList.toggle('dark');
+    </script>
+</body></html>

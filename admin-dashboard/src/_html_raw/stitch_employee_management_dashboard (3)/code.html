@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3B82F6",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#111827",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F9FAFB",
+                        "subtext-light": "#6B7280",
+                        "subtext-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        .table-sticky-header thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="flex h-screen">
+<!-- SideNavBar -->
+<aside class="w-64 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark flex flex-col">
+<div class="flex items-center justify-center h-16 border-b border-border-light dark:border-border-dark">
+<h1 class="text-xl font-bold text-primary">EmployeeAdmin</h1>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2">
+<a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/10 hover:text-primary text-subtext-light dark:text-subtext-dark" href="#">
+<span class="material-symbols-outlined mr-3">groups</span>
+                    Employees
+                </a>
+<a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/10 hover:text-primary text-subtext-light dark:text-subtext-dark" href="#">
+<span class="material-symbols-outlined mr-3">calendar_today</span>
+                    Shifts
+                </a>
+<a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/10 hover:text-primary text-subtext-light dark:text-subtext-dark" href="#">
+<span class="material-symbols-outlined mr-3">public</span>
+                    Geofences
+                </a>
+<a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/10 hover:text-primary text-subtext-light dark:text-subtext-dark" href="#">
+<span class="material-symbols-outlined mr-3">assessment</span>
+                    Reports
+                </a>
+<a class="flex items-center px-4 py-2 text-sm font-medium rounded-lg hover:bg-primary/10 hover:text-primary text-subtext-light dark:text-subtext-dark" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                    Settings
+                </a>
+</nav>
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAv-8g3wKXYUXbA32GlUiRx9W9WDQms4oLiv25JlC-iK_R5NI1RO0p8RNWDBgVgax1PJ93KTQJFmZLDMmmgzzWA9X35fB85XUEQ9ATRGPmjnOjhlTGZfiyO16dBU5dxpCaR48Vufi0VfTFe9aC6wK4T4NKY2m9alDycRG8z0Ji0OZiqqWGIK3GrWXT3iZa3nmPVm9dEtROPyW6XFp0CXrPl82N48p_H7kc_EfrARvh3R15nDPrqx0MMypPhO9Fw77Mmyh0YSc_aULI7");'></div>
+<div class="flex flex-col">
+<h1 class="text-sm font-medium text-text-light dark:text-text-dark">Admin</h1>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">admin@example.com</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- TopBar -->
+<header class="flex items-center justify-between h-16 px-6 bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-subtext-light dark:text-subtext-dark">search</span>
+<input class="w-64 pl-10 pr-4 py-2 text-sm bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary" placeholder="Search employees, shifts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 text-sm border rounded-lg border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark text-text-light dark:text-text-dark hover:bg-background-light dark:hover:bg-background-dark">
+<span class="material-symbols-outlined">date_range</span>
+<span>Last 7 Days</span>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-background-light dark:hover:bg-background-dark">
+<span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhqJcnKKHQz7vrzmS3czOnhegsFcbm5jdOLuO0TibPY9a3rAgJWQw8qrR34UDfz_6KsyIUx_4dho4dgrA844O76KC3aVrQBahMZ-F1VpoudTleGpf9zISsj_9EmLZd62diozOw5dwbLsRJaRy8hgLIY2MtGSbyqubyQllUubrb-WX_b3Uzni0Uzno2aLwjTGi8DyqCfzXCYTY3YWuIajiGptagEkHsyFCW5qHxEXbXq6oh06v8_6bjq6BQqVGZw-RDXYFvfFizUFrw");'></div>
+</div>
+</div>
+</header>
+<div class="flex-1 p-6 overflow-y-auto">
+<!-- Stats -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+<div class="p-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark">
+<p class="text-sm font-medium text-subtext-light dark:text-subtext-dark">Active Employees</p>
+<p class="mt-1 text-3xl font-bold text-text-light dark:text-text-dark">152</p>
+<p class="mt-1 text-sm font-medium text-green-500 flex items-center"><span class="material-symbols-outlined text-base mr-1">arrow_upward</span>+2%</p>
+</div>
+<div class="p-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark">
+<p class="text-sm font-medium text-subtext-light dark:text-subtext-dark">On-time %</p>
+<p class="mt-1 text-3xl font-bold text-text-light dark:text-text-dark">98.5%</p>
+<p class="mt-1 text-sm font-medium text-red-500 flex items-center"><span class="material-symbols-outlined text-base mr-1">arrow_downward</span>-0.5%</p>
+</div>
+<div class="p-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark">
+<p class="text-sm font-medium text-subtext-light dark:text-subtext-dark">Overtime Hours</p>
+<p class="mt-1 text-3xl font-bold text-text-light dark:text-text-dark">42 hrs</p>
+<p class="mt-1 text-sm font-medium text-orange-500 flex items-center"><span class="material-symbols-outlined text-base mr-1">arrow_upward</span>+5%</p>
+</div>
+<div class="p-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark">
+<p class="text-sm font-medium text-subtext-light dark:text-subtext-dark">Alerts</p>
+<p class="mt-1 text-3xl font-bold text-text-light dark:text-text-dark">3</p>
+<p class="mt-1 text-sm font-medium text-red-500 flex items-center"><span class="material-symbols-outlined text-base mr-1">warning</span>New Alert</p>
+</div>
+</div>
+<!-- Charts -->
+<div class="grid grid-cols-1 gap-6 mt-6 lg:grid-cols-3">
+<div class="col-span-1 lg:col-span-2 p-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark">
+<p class="text-base font-medium text-text-light dark:text-text-dark">Hours per Day</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">Last 7 Days</p>
+<div class="mt-4 h-64">
+<svg fill="none" height="100%" preserveaspectratio="none" viewbox="0 0 478 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H326.769H0V109Z" fill="url(#paint0_linear_1131_5935_light)"></path>
+<path class="dark:hidden" d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#3B82F6" stroke-linecap="round" stroke-width="2"></path>
+<path class="hidden dark:block" d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#3B82F6" stroke-linecap="round" stroke-width="2"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear_1131_5935_light" x1="236" x2="236" y1="1" y2="149">
+<stop stop-color="#3B82F6" stop-opacity="0.2"></stop>
+<stop offset="1" stop-color="#3B82F6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<div class="p-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark flex flex-col">
+<p class="text-base font-medium text-text-light dark:text-text-dark">On-site vs. Off-site</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">Current distribution</p>
+<div class="flex-1 flex items-center justify-center my-4">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#3B82F6" stroke-dasharray="75, 25" stroke-width="4"></path>
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F97316" stroke-dasharray="75, 25" stroke-width="4" transform="rotate(270, 18, 18)"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-bold text-text-light dark:text-text-dark">152</span>
+<span class="text-xs text-subtext-light dark:text-subtext-dark">Total</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-6 text-sm">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span>On-site (75%)</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-500"></span>Off-site (25%)</div>
+</div>
+</div>
+</div>
+<!-- Table -->
+<div class="mt-6 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark overflow-hidden">
+<h3 class="text-lg font-semibold p-4 border-b border-border-light dark:border-border-dark">Recent Activity</h3>
+<div class="overflow-x-auto table-sticky-header">
+<table class="w-full text-sm text-left">
+<thead class="bg-background-light dark:bg-background-dark">
+<tr>
+<th class="px-4 py-2 font-medium text-subtext-light dark:text-subtext-dark" scope="col">Employee Name</th>
+<th class="px-4 py-2 font-medium text-subtext-light dark:text-subtext-dark" scope="col">Clock-in Time</th>
+<th class="px-4 py-2 font-medium text-subtext-light dark:text-subtext-dark" scope="col">Status</th>
+<th class="px-4 py-2 font-medium text-subtext-light dark:text-subtext-dark" scope="col">Location</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-4 py-2">John Doe</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">08:55 AM</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">On-time</span>
+</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">Branch A</td>
+</tr>
+<tr class="bg-background-light dark:bg-background-dark border-b border-border-light dark:border-border-dark">
+<td class="px-4 py-2">Jane Smith</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">09:05 AM</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300">Late</span>
+</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">Branch B</td>
+</tr>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-4 py-2">Peter Jones</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">08:59 AM</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">On-time</span>
+</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">Branch A</td>
+</tr>
+<tr class="bg-background-light dark:bg-background-dark border-b border-border-light dark:border-border-dark">
+<td class="px-4 py-2">Mary Williams</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">09:15 AM</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300">Late</span>
+</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">Branch C</td>
+</tr>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-4 py-2">David Brown</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">09:00 AM</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">On-time</span>
+</td>
+<td class="px-4 py-2 text-subtext-light dark:text-subtext-dark">Branch B</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between p-4">
+<span class="text-sm text-subtext-light dark:text-subtext-dark">Showing 1 to 5 of 152 results</span>
+<div class="flex gap-1">
+<button class="px-3 py-1 text-sm border rounded-lg border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark">Previous</button>
+<button class="px-3 py-1 text-sm border rounded-lg border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
